@@ -48,29 +48,31 @@
     </form>
 
     @push('scripts')
-        <script>
-            document.addEventListener('DOMContentLoaded', function() {
-                const form = document.querySelector('form');
+        @if(config('app.env') !== 'local')
+            <script>
+                document.addEventListener('DOMContentLoaded', function() {
+                    const form = document.querySelector('form');
 
-                form.addEventListener('submit', function(e) {
-                    e.preventDefault();
+                    form.addEventListener('submit', function(e) {
+                        e.preventDefault();
 
-                    grecaptcha.ready(function() {
-                        grecaptcha.execute('{{ config('services.recaptcha.site_key') }}', {action: 'login'})
-                            .then(function(token) {
-                                // Add token to form
-                                const input = document.createElement('input');
-                                input.type = 'hidden';
-                                input.name = 'recaptcha_token';
-                                input.value = token;
-                                form.appendChild(input);
+                        grecaptcha.ready(function() {
+                            grecaptcha.execute('{{ config('services.recaptcha.site_key') }}', {action: 'login'})
+                                .then(function(token) {
+                                    // Add token to form
+                                    const input = document.createElement('input');
+                                    input.type = 'hidden';
+                                    input.name = 'recaptcha_token';
+                                    input.value = token;
+                                    form.appendChild(input);
 
-                                // Submit form
-                                form.submit();
-                            });
+                                    // Submit form
+                                    form.submit();
+                                });
+                        });
                     });
                 });
-            });
-        </script>
+            </script>
+        @endif
     @endpush
 </x-guest-layout>

@@ -30,7 +30,11 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 
-    // Admin routes will go here later
+    // Admin routes
+    Route::prefix('admin')->name('admin.')->group(function () {
+        Route::resource('projects', \App\Http\Controllers\Admin\ProjectController::class);
+        Route::resource('posts', \App\Http\Controllers\Admin\PostController::class);
+    });
 });
 
 require __DIR__.'/auth.php';
