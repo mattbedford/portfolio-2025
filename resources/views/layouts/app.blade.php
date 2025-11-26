@@ -6,7 +6,7 @@
     <title>@yield('title', 'Matt Bedford - PHP Software Developer')</title>
     <link rel="stylesheet" href="{{ asset('css/app.css') }}">
 </head>
-<body class="bg-white text-gray-900">
+<body class="text-gray-900">
 <!-- Navigation -->
 <header class="border-b border-gray-200">
     <nav class="max-w-6xl mx-auto px-6 py-6">
